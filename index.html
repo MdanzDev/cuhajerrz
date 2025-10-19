@@ -322,13 +322,19 @@
             // 1. Start the immersive audio experience
             startAudio(); 
 
-            // 2. Hide Entrance Modal
+            // 2. Hide Entrance Modal (Start the transition)
             entranceModal.classList.add('opacity-0', 'pointer-events-none');
             
             // 3. Allow scrolling now that the entrance is complete
             document.body.style.overflow = ''; 
+            
+            // 4. [BUGFIX] After the transition completes (1000ms), physically hide the element
+            // This ensures the element is definitively not clickable, even if the opacity transition fails.
+            setTimeout(() => {
+                 entranceModal.style.display = 'none';
+            }, 1000); 
 
-            // 4. Reveal Dedication Message after a short delay (for dramatic effect)
+            // 5. Reveal Dedication Message after a short delay (for dramatic effect)
             setTimeout(() => {
                 dedicationMessage.classList.remove('opacity-0', 'scale-0');
                 dedicationMessage.classList.add('opacity-100', 'scale-100');
